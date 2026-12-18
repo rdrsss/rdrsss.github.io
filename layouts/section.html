@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>{{ .Content }}
+{{ partial "rows.html" (dict "pages" .RegularPages "home" false) }}
+{{ if eq .Section "writing" }}{{ partial "notes.html" (dict "home" false) }}{{ end }}
+{{ end }}

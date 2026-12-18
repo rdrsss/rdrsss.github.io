@@ -1,0 +1,12 @@
+baseURL = "https://rdrsss.com/"
+title = "Manuel Rodriguez"
+locale = "en-us"
+relativeURLs = true
+disableKinds = ["taxonomy","term"]
+[params]
+  email = "manuel.rdrs@gmail.com"
+  github = "https://github.com/rdrsss"
+  linkedin = "https://linkedin.com/in/rdrsss"
+
+[outputs]
+  section = ["HTML"]

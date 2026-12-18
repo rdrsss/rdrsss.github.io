@@ -1,0 +1,3 @@
+{{ range hugo.Data.notes }}
+<a class="row" href="{{ .url }}"><div><small>Locus Ipse</small>{{ if $.home }}<h3>{{ .title }}</h3>{{ else }}<h2>{{ .title }}</h2>{{ end }}<p>{{ .summary }}</p></div><span aria-hidden="true">↗</span></a>
+{{ end }}

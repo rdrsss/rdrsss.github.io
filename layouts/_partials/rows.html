@@ -1,0 +1,1 @@
+{{ range .pages }}<a class="row" href="{{ .RelPermalink }}"><div>{{ if .Draft }}<small>Draft preview</small>{{ else if .Date }}<small>{{ .Date.Format "02 Jan 2006" }}</small>{{ end }}{{ if $.home }}<h3>{{ .Title }}</h3>{{ else }}<h2>{{ .Title }}</h2>{{ end }}<p>{{ .Summary | plainify }}</p></div><span aria-hidden="true">→</span></a>{{ end }}

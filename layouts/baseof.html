@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="description" content="{{ .Summary | plainify | truncate 158 }}">
+{{ with (site.GetPage "writing").OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}">{{ end }}
+{{ with resources.Get "site.css" }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+<script>try{document.documentElement.dataset.theme=localStorage.theme||""}catch{}</script>
+</head><body>
+<header><a class="logo" aria-label="Manuel Rodriguez home" href="/">rdrsss<span>.</span></a>
+<nav>{{ range slice "/writing" "/projects" "/about" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}" {{ if or (.Eq $) (.IsAncestor $) }}aria-current="{{ if .Eq $ }}page{{ else }}location{{ end }}"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}</nav>
+<button type="button" aria-label="Toggle theme" onclick="let d=document.documentElement;d.dataset.theme=getComputedStyle(d).colorScheme==='dark'?'light':'dark';try{localStorage.theme=d.dataset.theme}catch{}">◐</button></header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer><small>© {{ now.Year }} {{ site.Title }}</small><a href="https://locusipse.com/">Locus Ipse</a><a href="{{ site.Params.github }}">GitHub</a><a href="{{ site.Params.linkedin }}">LinkedIn</a><a href="mailto:{{ site.Params.email }}">Email</a><a href="/writing/index.xml">RSS</a></footer>
+</body></html>

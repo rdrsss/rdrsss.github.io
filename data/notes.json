@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Why did apples come first?",
+    "url": "https://locusipse.com/writing/export-proof/",
+    "summary": "Follow a sorting bug from the original requirement to the recorded fix."
+  },
+  {
+    "title": "Order and concurrency",
+    "url": "https://locusipse.com/writing/colours/",
+    "summary": "How do you prove that three coding sessions ran at the same time?"
+  }
+]

@@ -1,0 +1,24 @@
+<rss version="2.0">
+<channel>
+<title>{{ site.Title }} · Writing</title>
+<link>{{ (site.GetPage "writing").Permalink }}</link>
+<description>Engineering notes by Manuel Rodriguez, including selected writing from Locus Ipse.</description>
+{{ range (site.GetPage "writing").RegularPages.ByDate.Reverse }}
+<item>
+<title>{{ .Title }}</title>
+<link>{{ .Permalink }}</link>
+<guid>{{ .Permalink }}</guid>
+{{ if not .Date.IsZero }}<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}
+<description>{{ .Summary | plainify }}</description>
+</item>
+{{ end }}
+{{ range hugo.Data.notes }}
+<item>
+<title>{{ .title }}</title>
+<link>{{ .url }}</link>
+<guid>{{ .url }}</guid>
+<description>{{ .summary }}</description>
+</item>
+{{ end }}
+</channel>
+</rss>

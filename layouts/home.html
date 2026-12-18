@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="intro">
+<div><h1>{{ .Title }}</h1>{{ .Content }}</div>
+{{ partial "ripples.html" . }}
+</div>
+{{ range slice "writing" "projects" }}{{ with site.GetPage . }}
+<section><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{ partial "rows.html" (dict "pages" (first 3 .RegularPages) "home" true) }}{{ if eq .Section "writing" }}{{ partial "notes.html" (dict "home" true) }}{{ end }}</section>
+{{ end }}{{ end }}
+{{ end }}
